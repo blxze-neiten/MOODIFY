@@ -1,55 +1,55 @@
 
-# MOODIFY – Daily Motivation & Mood-Based Quotes
+# 🌈 MOODIFY – Daily Motivation & Mood-Based Quotes
 
-**MOODIFY** is a web-based motivation and mood-support application designed to help users discover inspirational quotes based on their current emotions and moods.
+**MOODIFY** is a web-based motivation and mood-support application designed to help users discover inspirational quotes based on their current emotions and moods. 💭✨
 
-The platform allows users to explore motivational content, save their favourite quotes, track their moods, and build a more positive daily routine.
+The platform allows users to explore motivational content, save their favourite quotes, track their moods, and build a more positive daily routine. 🌱
 
-## Features
+## 🚀 Features
 
-### User Features
-- User registration and login.
-- Browse motivational and inspirational quotes.
-- Discover quotes based on selected moods.
-- View individual quote details.
-- Save and manage favourite quotes.
-- Record daily moods and personal notes.
-- View mood history.
-- Search and explore quotes.
-- Personalise application settings.
-- Switch between available themes.
+### 👤 User Features
+- 📝 User registration and login.
+- 📖 Browse motivational and inspirational quotes.
+- 🎭 Discover quotes based on selected moods.
+- 🔍 View individual quote details.
+- ❤️ Save and manage favourite quotes.
+- 🧠 Record daily moods and personal notes.
+- 📅 View mood history.
+- 🔎 Search and explore quotes.
+- ⚙️ Personalise application settings.
+- 🎨 Switch between available themes.
 
-### Administrator Features
-- Admin dashboard.
-- Manage users and accounts.
-- Add, edit, and delete quotes.
-- Manage quote categories.
-- Manage available moods.
-- View application analytics.
-- Monitor administrator activity logs.
-- Manage application settings.
-- Manage administrator profile.
+### 🛡️ Administrator Features
+- 📊 Admin dashboard.
+- 👥 Manage users and accounts.
+- ✍️ Add, edit, and delete quotes.
+- 🗂️ Manage quote categories.
+- 🎭 Manage available moods.
+- 📈 View application analytics.
+- 📋 Monitor administrator activity logs.
+- ⚙️ Manage application settings.
+- 👨‍💻 Manage administrator profile.
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| PHP | Backend development |
-| MySQL | Database management |
-| HTML5 | Page structure |
-| CSS3 | Styling |
-| JavaScript | Interactive functionality |
-| Bootstrap 5 | Responsive interface |
-| PDO | Database connectivity |
-| XAMPP | Local development environment |
-| Git & GitHub | Version control |
+| 🐘 PHP | Backend development |
+| 🐬 MySQL | Database management |
+| 🌐 HTML5 | Page structure |
+| 🎨 CSS3 | Styling |
+| ⚡ JavaScript | Interactive functionality |
+| 🅱️ Bootstrap 5 | Responsive interface |
+| 🔌 PDO | Database connectivity |
+| 🖥️ XAMPP | Local development environment |
+| 🌿 Git & GitHub | Version control |
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 moodify/
 │
-├── admin/
+├── admin/              # 🛡️ Administrator panel
 │   ├── index.php
 │   ├── users.php
 │   ├── quotes.php
@@ -60,25 +60,25 @@ moodify/
 │   ├── profile.php
 │   └── settings.php
 │
-├── ajax/
+├── ajax/               # ⚡ AJAX functionality
 │   ├── favorite.php
 │   └── theme.php
 │
-├── assets/
+├── assets/             # 🎨 CSS and JavaScript assets
 │   ├── css/
 │   │   └── style.css
 │   └── js/
 │       └── app.js
 │
-├── config/
+├── config/             # ⚙️ Application configuration
 │   ├── config.php
 │   └── database.php
 │
-├── database/
+├── database/           # 🗄️ Database files
 │   ├── moodify_db.sql
 │   └── password_reset.sql
 │
-├── includes/
+├── includes/           # 🧩 Reusable PHP components
 │   ├── auth.php
 │   ├── functions.php
 │   ├── quotes.php
@@ -105,22 +105,22 @@ moodify/
 ├── logout.php
 ├── maintenance.php
 │
-└── README.md
+└── README.md           # 📖 Project documentation
 ```
 
-## Requirements
+## 📋 Requirements
 
 Before installing MOODIFY, ensure you have:
 
-- PHP 8.0 or later.
-- MySQL or MariaDB.
-- Apache web server.
-- XAMPP.
-- A modern web browser.
+- 🐘 PHP 8.0 or later.
+- 🐬 MySQL or MariaDB.
+- 🌐 Apache web server.
+- 🖥️ XAMPP.
+- 🌍 A modern web browser.
 
-## Installation and Setup
+## ⚙️ Installation and Setup
 
-### 1. Clone the Repository
+### 1️⃣ Clone the Repository
 
 Open your terminal and navigate to the XAMPP `htdocs` directory.
 
@@ -134,14 +134,14 @@ Clone the repository:
 git clone https://github.com/blxze-neiten/MOODIFY.git
 ```
 
-### 2. Start XAMPP
+### 2️⃣ Start XAMPP
 
 Open the XAMPP Control Panel and start:
 
 - Apache
 - MySQL
 
-### 3. Create the Database
+### 3️⃣ Create the Database 🗄️
 
 1. Open phpMyAdmin.
 2. Create a database named `moodify_db`.
@@ -155,7 +155,7 @@ If password-reset functionality requires its additional tables, also import:
 database/password_reset.sql
 ```
 
-### 4. Configure Database Connection
+### 4️⃣ Configure Database Connection 🔌
 
 Open:
 
@@ -176,7 +176,7 @@ $password = '';
 
 Adjust these values if your MySQL configuration is different.
 
-### 5. Run the Application
+### 5️⃣ Run the Application 🚀
 
 Open your browser and visit:
 
@@ -184,25 +184,23 @@ Open your browser and visit:
 http://localhost/moodify/
 ```
 
-## Database
+## 🗄️ Database
 
 MOODIFY uses MySQL to store application information, including:
 
-- User accounts.
-- Inspirational quotes.
-- Quote categories.
-- Available moods.
-- User mood records.
-- Favourite quotes.
-- Application settings.
+- 👥 User accounts.
+- 💬 Inspirational quotes.
+- 🗂️ Quote categories.
+- 🎭 Available moods.
+- 📅 User mood records.
+- ❤️ Favourite quotes.
+- ⚙️ Application settings.
 
-## Version Control
+## 🌿 Version Control
 
 MOODIFY is managed using Git and hosted on GitHub.
 
-Repository:
-
-https://github.com/blxze-neiten/MOODIFY
+🔗 **Repository:** https://github.com/blxze-neiten/MOODIFY
 
 To update the repository:
 
@@ -212,16 +210,23 @@ git commit -m "Update MOODIFY application"
 git push origin main
 ```
 
-## Project Purpose
+## 🎯 Project Purpose
 
 The purpose of MOODIFY is to provide a simple and accessible platform where individuals can find encouragement, explore their emotions, and discover motivational content that reflects how they feel.
 
-## Developer
+## 👨‍💻 Developer
 
 **Blxze Wilson**
 
-GitHub: https://github.com/blxze-neiten
+🐙 **GitHub:** https://github.com/blxze-neiten
 
 ---
 
-*MOODIFY – Find your mood. Find your motivation.*
+<div align="center">
+
+### 🌈 MOODIFY
+**Find your mood. Find your motivation.** 💙
+
+*Every mood deserves a little motivation.* ✨
+
+</div>
