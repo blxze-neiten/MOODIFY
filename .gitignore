@@ -1,0 +1,33 @@
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Database credentials
+config/database.php
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local testing scripts
+test_admin_password.php
+
+# Local configuration
+config/database.php
+
+# Temporarily exclude database seed file
+database/moodify_db.sql
