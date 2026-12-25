@@ -16,17 +16,98 @@ $error = '';
 $selectedMood = null;
 $recommendedQuotes = [];
 
-// Get all active moods
+// Retrieve all active moods.
 $moods = getMoods();
 
-// Get mood selected through URL
+// Organize moods into display categories.
+// These are presentation categories, not database records.
+$moodCategories = [
+    'Happy & Positive' => [
+        'happy', 'excited', 'loved', 'grateful', 'blessed',
+        'hopeful', 'peaceful', 'confident', 'optimistic', 'appreciated'
+    ],
+
+    'Sad & Emotional' => [
+        'sad', 'heartbroken', 'lonely', 'crying', 'empty',
+        'depressed', 'disappointed', 'hurt', 'sensitive', 'regretful'
+    ],
+
+    'Emo & Dark Moods' => [
+        'emo', 'broken', 'emotionally-numb', 'emotionless',
+        'detached', 'lost', 'misunderstood', 'dark-thoughts',
+        'overthinking', 'abandoned'
+    ],
+
+    'Love & Relationships' => [
+        'in-love', 'crushing', 'missing-someone', 'betrayed',
+        'rejected', 'romantic', 'healing-from-love', 'unloved',
+        'nostalgic', 'attached'
+    ],
+
+    'Focus & Ambition' => [
+        'focused', 'motivated', 'ambitious', 'studious',
+        'disciplined', 'determined', 'productive', 'creative',
+        'growing', 'unstoppable'
+    ],
+
+    'Stress & Difficult Emotions' => [
+        'anxious', 'angry', 'overwhelmed', 'stressed',
+        'frustrated', 'afraid', 'worried', 'confused',
+        'insecure', 'burnt-out'
+    ],
+
+    'Self-Discovery & Healing' => [
+        'healing', 'finding-myself', 'reflective', 'forgiving',
+        'starting-over', 'transforming', 'calm', 'letting-go',
+        'becoming-better', 'self-loving'
+    ],
+
+    'Everyday Moods' => [
+        'tired', 'sleepy', 'neutral', 'curious', 'chill',
+        'playful', 'quiet', 'drained', 'weird', 'unmotivated'
+    ]
+];
+
+// Group the actual database records.
+$groupedMoods = [];
+$categorizedSlugs = [];
+
+foreach ($moodCategories as $categoryName => $slugs) {
+    $groupedMoods[$categoryName] = [];
+
+    foreach ($slugs as $slug) {
+        $categorizedSlugs[$slug] = true;
+    }
+}
+
+// Put each database mood into its category.
+foreach ($moods as $mood) {
+    $slug = (string) ($mood['slug'] ?? '');
+
+    $assigned = false;
+
+    foreach ($moodCategories as $categoryName => $slugs) {
+        if (in_array($slug, $slugs, true)) {
+            $groupedMoods[$categoryName][] = $mood;
+            $assigned = true;
+            break;
+        }
+    }
+
+    // Preserve any future moods that do not have a category yet.
+    if (!$assigned) {
+        $groupedMoods['More Moods'][] = $mood;
+    }
+}
+
+// Get mood selected through URL.
 $moodSlug = trim($_GET['mood'] ?? '');
 
 if ($moodSlug !== '') {
     $selectedMood = getMoodBySlug($moodSlug);
 }
 
-// Process mood selection
+// Process mood selection.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!validateCsrf()) {
@@ -80,15 +161,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             } else {
 
-                // Visitors can explore recommendations without saving history.
+                // Visitors can explore without saving mood history.
                 $recommendedQuotes = getQuotesByMood($moodId, 12);
             }
         }
     }
 }
 
-
-// Load recommendations for a mood selected through the URL.
+// Load recommendations for a selected mood.
 if ($selectedMood && empty($recommendedQuotes)) {
 
     $recommendedQuotes = getQuotesByMood(
@@ -97,8 +177,6 @@ if ($selectedMood && empty($recommendedQuotes)) {
     );
 }
 
-
-// Load page header
 require_once __DIR__ . '/includes/header.php';
 
 ?>
@@ -118,9 +196,7 @@ require_once __DIR__ . '/includes/header.php';
             YOUR FEELINGS MATTER
         </span>
 
-        <h1>
-            How are you feeling today?
-        </h1>
+        <h1>How are you feeling today?</h1>
 
         <p>
             Every emotion tells a story. Choose the mood that
@@ -143,15 +219,18 @@ require_once __DIR__ . '/includes/header.php';
 
         <div class="section-heading text-center">
 
-            <h2>Choose Your Mood</h2>
+            <h2>Explore Your Emotions</h2>
 
             <p>
-                There is no right or wrong feeling.
-                Choose what best describes your current state.
+                From happiness and love to heartbreak, ambition
+                and healing, there is room for every emotion here.
+            </p>
+
+            <p class="text-muted">
+                <?= count($moods) ?> moods available
             </p>
 
         </div>
-
 
         <?php if ($error !== ''): ?>
 
@@ -173,63 +252,141 @@ require_once __DIR__ . '/includes/header.php';
             <?= csrfField() ?>
 
 
-            <!-- Mood cards -->
+            <!-- MOOD SEARCH -->
 
-            <div class="row g-3 mood-grid">
+            <div class="row justify-content-center mb-4">
 
-                <?php foreach ($moods as $mood): ?>
+                <div class="col-lg-7">
 
-                    <div class="col-6 col-md-4 col-lg-3">
+                    <label for="moodSearch" class="form-label">
+                        Find a mood
+                    </label>
 
-                        <label
-                            class="mood-card mood-select-card
-                            <?= (
-                                $selectedMood &&
-                                (int) $selectedMood['id'] === (int) $mood['id']
-                            ) ? 'selected' : '' ?>"
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fas fa-search"></i>
+                        </span>
+
+                        <input
+                            type="search"
+                            id="moodSearch"
+                            class="form-control"
+                            placeholder="Search happy, heartbroken, focused, emotionless..."
+                            autocomplete="off"
                         >
-
-                            <input
-                                type="radio"
-                                name="mood_id"
-                                value="<?= (int) $mood['id'] ?>"
-                                class="mood-radio"
-                                <?= (
-                                    $selectedMood &&
-                                    (int) $selectedMood['id'] === (int) $mood['id']
-                                ) ? 'checked' : '' ?>
-                                required
-                            >
-
-                            <div class="mood-icon">
-
-                                <?= e($mood['icon'] ?: '💜') ?>
-
-                            </div>
-
-                            <h5>
-                                <?= e($mood['name']) ?>
-                            </h5>
-
-                            <p>
-                                <?= e($mood['description'] ?: 'Explore quotes for this mood.') ?>
-                            </p>
-
-                            <span class="mood-card-link">
-                                Select Mood
-                                <i class="fas fa-arrow-right ms-1"></i>
-                            </span>
-
-                        </label>
 
                     </div>
 
-                <?php endforeach; ?>
+                    <small class="text-muted">
+                        Search by mood name or description.
+                    </small>
+
+                </div>
 
             </div>
 
 
-            <!-- Optional reflection -->
+            <!-- MOOD CARDS -->
+
+            <?php foreach ($groupedMoods as $categoryName => $categoryMoods): ?>
+
+                <?php if (!empty($categoryMoods)): ?>
+
+                    <div class="mood-category-group mb-5">
+
+                        <div class="section-heading mb-3">
+
+                            <h3>
+                                <?= e($categoryName) ?>
+                            </h3>
+
+                            <p class="text-muted">
+                                Explore moods in this category.
+                            </p>
+
+                        </div>
+
+
+                        <div class="row g-3 mood-grid">
+
+                            <?php foreach ($categoryMoods as $mood): ?>
+
+                                <?php
+                                $isSelected = (
+                                    $selectedMood &&
+                                    (int) $selectedMood['id'] === (int) $mood['id']
+                                );
+
+                                $moodDescription = $mood['description']
+                                    ?: 'Explore quotes for this mood.';
+                                ?>
+
+                                <div
+                                    class="col-6 col-md-4 col-lg-3 mood-item"
+                                    data-mood-search="<?= e(strtolower(
+                                        $mood['name'] . ' ' . $moodDescription
+                                    )) ?>"
+                                >
+
+                                    <label
+                                        class="mood-card mood-select-card <?= $isSelected ? 'selected' : '' ?>"
+                                        style="--mood-color: <?= e($mood['color'] ?: '#8B5CF6') ?>;"
+                                    >
+
+                                        <input
+                                            type="radio"
+                                            name="mood_id"
+                                            value="<?= (int) $mood['id'] ?>"
+                                            class="mood-radio"
+                                            <?= $isSelected ? 'checked' : '' ?>
+                                            required
+                                        >
+
+                                        <div class="mood-icon">
+                                            <?= e($mood['icon'] ?: '💜') ?>
+                                        </div>
+
+                                        <h5>
+                                            <?= e($mood['name']) ?>
+                                        </h5>
+
+                                        <p>
+                                            <?= e($moodDescription) ?>
+                                        </p>
+
+                                        <span class="mood-card-link">
+                                            Select Mood
+                                            <i class="fas fa-arrow-right ms-1"></i>
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+                            <?php endforeach; ?>
+
+                        </div>
+
+                    </div>
+
+                <?php endif; ?>
+
+            <?php endforeach; ?>
+
+
+            <div id="noMoodResults"
+                 class="alert alert-info text-center"
+                 style="display: none;">
+
+                <i class="fas fa-search me-2"></i>
+
+                No moods match your search. Try another word.
+
+            </div>
+
+
+            <!-- OPTIONAL REFLECTION -->
 
             <div class="row justify-content-center mt-4">
 
@@ -310,11 +467,8 @@ require_once __DIR__ . '/includes/header.php';
                 </span>
 
                 <h2>
-
                     <?= e($selectedMood['icon'] ?: '💜') ?>
-
                     Quotes for <?= e($selectedMood['name']) ?>
-
                 </h2>
 
                 <p>
@@ -392,9 +546,7 @@ require_once __DIR__ . '/includes/header.php';
         <div class="text-center">
 
             <div class="feature-icon mx-auto mb-3">
-
                 <i class="fas fa-heart"></i>
-
             </div>
 
             <h2>Whatever you're feeling, it is okay.</h2>
@@ -436,6 +588,75 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 
 </section>
+
+
+<!-- =====================================================
+     MOOD SEARCH JAVASCRIPT
+===================================================== -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const searchInput = document.getElementById('moodSearch');
+    const moodItems = document.querySelectorAll('.mood-item');
+    const categoryGroups = document.querySelectorAll('.mood-category-group');
+    const noResults = document.getElementById('noMoodResults');
+
+    if (!searchInput) {
+        return;
+    }
+
+    searchInput.addEventListener('input', function () {
+
+        const searchTerm = this.value.trim().toLowerCase();
+
+        let visibleCount = 0;
+
+        moodItems.forEach(function (item) {
+
+            const searchableText = item.dataset.moodSearch || '';
+
+            const matches = searchableText.includes(searchTerm);
+
+            item.style.display = matches ? '' : 'none';
+
+            if (matches) {
+                visibleCount++;
+            }
+
+        });
+
+        categoryGroups.forEach(function (group) {
+
+            const visibleItems = group.querySelectorAll(
+                '.mood-item:not([style*="display: none"])'
+            );
+
+            group.style.display = visibleItems.length > 0 ? '' : 'none';
+
+        });
+
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+
+    });
+
+    // Highlight the selected mood when a user clicks a card.
+    document.querySelectorAll('.mood-radio').forEach(function (radio) {
+
+        radio.addEventListener('change', function () {
+
+            document.querySelectorAll('.mood-select-card').forEach(function (card) {
+                card.classList.remove('selected');
+            });
+
+            this.closest('.mood-select-card').classList.add('selected');
+
+        });
+
+    });
+
+});
+</script>
 
 
 <?php

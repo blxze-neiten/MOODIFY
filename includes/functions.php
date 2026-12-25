@@ -293,15 +293,16 @@ function regenerateSession(): void
 }
 
 /**
- * Get active moods.
+ * Get all active moods.
  */
 function getMoods(): array
 {
     try {
         $stmt = getPDO()->query(
-            'SELECT * FROM moods
+            'SELECT *
+             FROM moods
              WHERE is_active = 1
-             ORDER BY sort_order ASC, name ASC'
+             ORDER BY name ASC'
         );
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -313,15 +314,16 @@ function getMoods(): array
 }
 
 /**
- * Get active categories.
+ * Get all active categories.
  */
 function getCategories(): array
 {
     try {
         $stmt = getPDO()->query(
-            'SELECT * FROM categories
+            'SELECT *
+             FROM categories
              WHERE is_active = 1
-             ORDER BY sort_order ASC, name ASC'
+             ORDER BY name ASC'
         );
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
